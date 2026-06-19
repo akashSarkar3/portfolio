@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash Sarkar — Software Development Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0f0f;--ink2:#3d3d3d;--ink3:#808080;
+  --bg:#ffffff;--bg2:#f5f5f3;--bg3:#eeece8;
+  --blue:#1a56e8;--blue2:#1443be;--blue-soft:#e8effe;
+  --green:#15803d;--green-soft:#dcfce7;
+  --amber:#b45309;--amber-soft:#fef3c7;
+  --radius:10px;--nav:60px;--max:900px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#ccc;border-radius:99px}
+
+/* ── Progress bar ── */
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--blue);z-index:999;width:0%;transition:width .1s}
+
+/* ── Nav ── */
+nav{position:fixed;top:2px;left:0;right:0;z-index:100;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,0.06)}
+.logo{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+.nav-links a{color:var(--ink3);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.01em;transition:color .15s}
+.nav-links a:hover,.nav-links a.act{color:var(--blue)}
+.nav-cta{background:var(--ink)!important;color:#fff!important;padding:7px 18px;border-radius:99px;font-size:.78rem!important}
+.nav-cta:hover{background:var(--blue)!important}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.ham span{display:block;width:22px;height:1.5px;background:var(--ink);border-radius:2px;transition:.3s}
+.mob-nav{position:fixed;top:var(--nav);left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);padding:16px 40px 24px;border-bottom:1px solid var(--bg3);display:none;flex-direction:column;gap:14px;z-index:99}
+.mob-nav.open{display:flex}
+.mob-nav a{font-size:.95rem;font-weight:500;color:var(--ink2);text-decoration:none}
+.mob-nav a:hover{color:var(--blue)}
+
+/* ── Shared ── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+.sec{padding:88px 0}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2.sh{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink);margin-bottom:18px}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.fade.vis{opacity:1;transform:none}
+
+/* ── Hero ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:var(--nav)}
+.hero-inner{max-width:var(--max);margin:0 auto;padding:0 40px}
+.avail{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);border:1px solid rgba(21,128,61,.2);padding:6px 14px;border-radius:99px;font-size:.75rem;font-weight:600;color:var(--green);margin-bottom:28px;letter-spacing:.02em}
+.avail::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;animation:gp 2s ease-in-out infinite}
+@keyframes gp{0%,100%{box-shadow:0 0 0 0 rgba(21,128,61,.4)}50%{box-shadow:0 0 0 5px rgba(21,128,61,0)}}
+.h-name{font-family:'Syne',sans-serif;font-size:clamp(3.2rem,9vw,6rem);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--ink);margin-bottom:16px}
+.h-name .blue{color:var(--blue)}
+.h-role{font-size:1rem;color:var(--ink3);font-weight:400;margin-bottom:10px;letter-spacing:.01em}
+.h-company{font-size:.85rem;color:var(--ink3);margin-bottom:28px}
+.h-company strong{color:var(--ink2);font-weight:600}
+.h-bio{font-size:1rem;color:var(--ink2);max-width:500px;line-height:1.8;margin-bottom:36px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 24px;border-radius:var(--radius);font-size:.85rem;font-weight:600;cursor:pointer;text-decoration:none;border:none;font-family:'Inter',sans-serif;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--ink);color:#fff}
+.btn-p:hover{background:var(--blue)}
+.btn-o{background:transparent;color:var(--ink);border:1.5px solid rgba(0,0,0,0.16)}
+.btn-o:hover{border-color:var(--blue);color:var(--blue)}
+.socials{display:flex;gap:10px;margin-top:40px}
+.soc{display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--bg2);border:1px solid rgba(0,0,0,0.08);border-radius:99px;font-size:.72rem;font-weight:500;color:var(--ink2);text-decoration:none;transition:.2s}
+.soc:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stats{display:flex;gap:44px;margin-top:52px;padding-top:40px;border-top:1px solid var(--bg3);flex-wrap:wrap}
+.stn{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--ink);line-height:1}
+.stl{font-size:.75rem;color:var(--ink3);font-weight:500;margin-top:4px;letter-spacing:.03em}
+
+/* ── Experience ── */
+#exp{background:var(--bg2)}
+.exp-list{display:flex;flex-direction:column;gap:0;margin-top:36px}
+.exp-item{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:36px 0;border-top:1px solid var(--bg3)}
+.exp-left .period{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink3);margin-bottom:8px}
+.exp-left .company{font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+.exp-left .location{font-size:.78rem;color:var(--ink3)}
+.exp-left .badge{display:inline-block;margin-top:8px;font-size:.68rem;padding:3px 10px;border-radius:4px;background:var(--blue-soft);color:var(--blue);font-weight:600;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+.exp-right h3{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.exp-right .stack-line{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--blue);margin-bottom:12px;letter-spacing:.03em}
+.exp-right ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:7px}
+.exp-right li{font-size:.875rem;color:var(--ink2);line-height:1.65;padding-left:18px;position:relative}
+.exp-right li::before{content:'→';position:absolute;left:0;color:var(--blue);font-size:.75rem;top:3px}
+.proj-block{margin-top:20px;padding-top:18px;border-top:1px dashed var(--bg3)}
+
+/* ── Skills ── */
+#skills{border-top:1px solid var(--bg3)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:36px}
+.sk-group{background:var(--bg2);border-radius:var(--radius);padding:20px 22px}
+.sk-group h4{font-size:.7rem;font-family:'JetBrains Mono',monospace;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.sk-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sk-tag{font-size:.75rem;padding:4px 10px;border-radius:6px;background:#fff;border:1px solid rgba(0,0,0,0.08);color:var(--ink2);font-weight:500;transition:.15s;cursor:default}
+.sk-tag:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ── Projects ── */
+#projects{background:var(--bg2)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.pc{background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:var(--radius);padding:26px;transition:.2s;text-decoration:none;display:block;color:inherit}
+.pc:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 28px rgba(26,86,232,.1)}
+.pc-badge{font-size:.65rem;font-family:'JetBrains Mono',monospace;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--blue-soft);color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;display:inline-block}
+.pc-title{font-size:1rem;font-weight:700;margin-bottom:8px}
+.pc-desc{font-size:.83rem;color:var(--ink3);line-height:1.65;margin-bottom:14px}
+.pc-stack{display:flex;flex-wrap:wrap;gap:5px}
+.st{font-family:'JetBrains Mono',monospace;font-size:.67rem;padding:3px 8px;border-radius:4px;background:var(--bg2);color:var(--ink3)}
+
+
+/* ── Certs ── */
+#certs{border-top:1px solid var(--bg3)}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:32px}
+.cert-card{background:var(--bg2);border-radius:var(--radius);padding:16px 18px;border:1px solid rgba(0,0,0,0.06);transition:.15s}
+.cert-card:hover{border-color:var(--blue);background:#fff}
+.cert-issuer{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.cert-name{font-size:.82rem;font-weight:600;color:var(--ink);line-height:1.4}
+
+/* ── Contact ── */
+#contact{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:52px;margin-top:40px}
+.ci-item{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ci-icon{width:36px;height:36px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.ci-text{font-size:.85rem;color:var(--ink2)}
+.ci-text a{color:var(--blue);text-decoration:none}
+.ci-text a:hover{text-decoration:underline}
+.cf{display:flex;flex-direction:column;gap:14px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:.76rem;font-weight:600;color:var(--ink2);letter-spacing:.02em}
+.fg input,.fg textarea,.fg select{padding:11px 13px;background:#fff;border:1.5px solid rgba(0,0,0,0.1);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.875rem;color:var(--ink);outline:none;transition:.2s;resize:vertical}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,232,.1)}
+.fg textarea{min-height:110px}
+#fmsg{font-size:.82rem;padding:9px 13px;border-radius:8px;display:none}
+#fmsg.ok{background:var(--green-soft);color:var(--green);display:block}
+#fmsg.err{background:#fee2e2;color:#dc2626;display:block}
+.btn-sub{background:var(--ink);color:#fff;border:none;padding:12px 26px;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.875rem;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-sub:hover{background:var(--blue)}
+.btn-sub:disabled{opacity:.55;cursor:not-allowed}
+.info-note{background:var(--amber-soft);border:1px solid rgba(180,83,9,.15);border-radius:var(--radius);padding:14px 18px;margin-bottom:24px}
+.info-note p{font-size:.8rem;color:var(--amber);line-height:1.6}
+.info-note strong{color:#92400e;display:block;margin-bottom:3px}
+
+/* ── Footer ── */
+footer{border-top:1px solid var(--bg3);padding:36px 40px;text-align:center;font-size:.76rem;color:var(--ink3)}
+footer a{color:var(--ink2);text-decoration:none}
+footer a:hover{color:var(--blue)}
+
+/* ── Responsive ── */
+@media(max-width:700px){
+  .wrap{padding:0 20px}
+  .hero-inner{padding:0 20px}
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .ham{display:flex}
+  .exp-item,.proj-grid,.contact-grid,.fr{grid-template-columns:1fr;gap:20px}
+  .exp-item{gap:8px}
+  .stats{gap:24px}
+  .nl-form{flex-direction:column}
+  .blog-top{flex-direction:column;align-items:flex-start;gap:10px}
+  .bp{grid-template-columns:1fr;gap:4px}
+  .bp-min{display:none}
+  footer{padding:36px 20px}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- Nav -->
+<nav id="nb">
+  <a href="#hero" class="logo">akash>dev<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#exp">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <!-- <li><a href="#blog">Blog</a></li> -->
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact" class="nav-cta">Hire me</a></li>
+  </ul>
+  <button class="ham" onclick="tmenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-nav" id="mn">
+  <a href="#exp" onclick="cmenu()">Experience</a>
+  <a href="#skills" onclick="cmenu()">Skills</a>
+  <a href="#projects" onclick="cmenu()">Projects</a>
+  <!-- <a href="#blog" onclick="cmenu()">Blog</a> -->
+  <a href="#certs" onclick="cmenu()">Certs</a>
+  <a href="#contact" onclick="cmenu()">Contact</a>
+</div>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="avail">Open to opportunities · Hyderabad, India</div>
+    <h1 class="h-name">Akash<br><span class="blue">Sarkar</span></h1>
+    <p class="h-role">Software Development Engineer 1</p>
+     <p class="h-company">Currently at <strong>Zensark India Pvt. Ltd.</strong> · Full-Stack &amp; Java Developer</p>
+  
+
+    
+
+      <p class="h-bio">
+        Software Development Engineer passionate about building scalable and user-centric web applications using Java, Angular, React, Node.js, MongoDB, and Vaadin. Experienced in enterprise migrations, full-stack development, and responsive web solutions, with a strong interest in leveraging AI-powered tools like GitHub Copilot, Cursor AI, and ChatGPT to enhance development efficiency.
+        </p>
+<p class="h-bio">
+    Currently focused on Full-Stack Development, Enterprise Application Development, AI-Assisted Software Engineering, and Cloud Technologies, while continuously learning modern tools and frameworks to build impactful and scalable software solutions</p>
+    <div class="btns">
+      <a href="#exp" class="btn btn-p">See my work →</a>
+      <a href="#contact" class="btn btn-o">Get in touch</a>
+    </div>
+    <div class="socials">
+      <a href="https://linkedin.com/in/akash-sarkar-a4838826b" target="_blank" rel="noopener" class="soc">in LinkedIn</a>
+      <a href="https://github.com/akashSarkar3" target="_blank" rel="noopener" class="soc">gh GitHub</a>
+      <a href="mailto:akashsarkar3112000@gmail.com" class="soc">@ Email</a>
+ 
+    </div>
+    <div class="stats"  style="padding-bottom: 30px;">
+      <div><div class="stn">1.9+</div><div class="stl">Years professional exp.</div></div>
+      <div><div class="stn">4</div><div class="stl">Live products shipped</div></div>
+      <div><div class="stn">10+</div><div class="stl">Certifications</div></div>
+     
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="exp">
+  <div class="wrap sec fade">
+    <div class="lbl">Professional experience</div>
+    <h2 class="sh">Where I've worked</h2>
+
+    <div class="exp-list">
+
+      <!-- Job -->
+      <div class="exp-item">
+        <div class="exp-left">
+          <div class="period">Oct 2024 – Present</div>
+          <div class="company">Zensark India Pvt. Ltd.</div>
+          <div class="location">Hyderabad</div>
+          <div class="badge">Full-time · SDE 1</div>
+        </div>
+        <div class="exp-right">
+
+          <!-- QMS -->
+          <div class="proj-block">
+            <h3>QMS — Full Stack App</h3>
+            <div class="stack-line">MongoDB · Express.js · Angular · Node.js · Angular Material</div>
+            <ul>
+              <li>Developed full-stack Quality Management System using MEAN stack</li>
+              <li>Built Angular components with Angular Material, routing, and JWT authentication</li>
+              <li>Developed and integrated 25+ REST APIs for form handling and data management</li>
+              <li>Created dynamic, client-driven forms and managed complex MongoDB schemas</li>
+              <li>Handled client communication, resolved issues, and delivered enhancements on time</li>
+            </ul>
+          </div>
+
+          <!-- Vaadin Migration -->
+          <div class="proj-block">
+            <h3>Vaadin Migration (Vaadin 8 → 23)</h3>
+            <div class="stack-line">Java 11 · Vaadin 23/24 · Tomcat 9 · Legacy Java</div>
+            <ul>
+              <li>Migrated enterprise UI from Vaadin 8 to Vaadin 23 — a major architectural upgrade</li>
+              <li>Rebuilt UI components and functional modules in the new Vaadin framework</li>
+              <li>Resolved critical bugs in legacy code, improving application stability significantly</li>
+              <li>Gained deep knowledge of Vaadin component lifecycle and server-side rendering</li>
+            </ul>
+          </div>
+
+          <!-- Zensark Website -->
+          <div class="proj-block">
+            <h3>Zensark Company Website</h3>
+            <div class="stack-line">React · Tailwind CSS · Strapi CMS</div>
+            <ul>
+              <li>Developed and maintained React-based static pages for company's public website</li>
+              <li>Built fully responsive UI for mobile, tablet, and desktop using Tailwind CSS</li>
+              <li>Managed blog and case study content via Strapi CMS</li>
+              <li>Improved UI/UX through layout enhancements and CSS optimizations</li>
+            </ul>
+          </div>
+
+          <!-- Ravi Academy -->
+          <div class="proj-block">
+            <h3>Ravi Academy Website (Shadow Project)</h3>
+            <div class="stack-line">HTML · CSS · Tailwind CSS</div>
+            <ul>
+              <li>Developed fully responsive educational website across all device sizes</li>
+              <li>Improved layout structure, navigation, and overall user experience</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="wrap sec fade">
+    <div class="lbl">Technical skills</div>
+    <h2 class="sh">What I work with</h2>
+    <div class="skills-grid">
+      <div class="sk-group">
+        <h4>Frontend</h4>
+        <div class="sk-tags">
+          <span class="sk-tag">Angular</span>
+          <span class="sk-tag">React</span>
+          <span class="sk-tag">Vaadin 23/24</span>
+       
+          <span class="sk-tag">HTML</span>
+          <span class="sk-tag">CSS</span>
+          <span class="sk-tag">Tailwind CSS</span>
+          
+        </div>
+      </div>
+      <div class="sk-group">
+        <h4>Backend &amp; APIs</h4>
+        <div class="sk-tags">
+          <span class="sk-tag">Node.js</span>
+          <span class="sk-tag">Express.js</span>   <span class="sk-tag">Java</span>
+          <span class="sk-tag">TypeScript</span>
+          <span class="sk-tag">REST APIs</span>
+       
+          <!-- <span class="sk-tag">Vaadin 23/24</span>
+          <span class="sk-tag">Strapi CMS</span> -->
+        </div>
+      </div>
+      <div class="sk-group">
+        <h4>Database</h4>
+        <div class="sk-tags">
+          <span class="sk-tag">MongoDB</span>
+          <span class="sk-tag">MySQL</span>
+          <span class="sk-tag">MongoDB Compass</span>
+         
+        </div>
+      </div>
+      <div class="sk-group">
+        <h4>Languages</h4>
+        <div class="sk-tags">
+            <span class="sk-tag">Java</span>
+          <span class="sk-tag">Python</span> 
+          <span class="sk-tag">TypeScript</span>
+          <span class="sk-tag">JavaScript</span>
+          <span class="sk-tag">C#</span>
+        </div>
+      </div>
+      <div class="sk-group">
+        <h4>Tools &amp; DevOps</h4>
+        <div class="sk-tags">
+            <span class="sk-tag">Git &amp; GitHub</span>
+             <span class="sk-tag">Postman</span>
+             <span class="sk-tag">Strapi CMS</span>
+            <span class="sk-tag">VS Code</span>
+           
+            <span class="sk-tag">IntelliJ IDEA</span>
+        </div>
+      </div>
+      <div class="sk-group">
+        <h4>Currently learning</h4>
+        <div class="sk-tags">
+          <span class="sk-tag">AI / Prompt Engineering</span>
+          <span class="sk-tag">GitHub Copilot</span>
+          <span class="sk-tag">Docker</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="wrap sec fade">
+    <div class="lbl">Personal projects</div>
+    <h2 class="sh">Things I've built</h2>
+    <div class="proj-grid">
+      <a href="https://github.com/akashSarkar3/major_project_heart_disease_using_ML" target="_blank" class="pc">
+        <div class="pc-badge">Machine Learning</div>
+        <div class="pc-title">Heart Disease Prediction</div>
+        <p class="pc-desc">ML model to predict heart disease risk using multiple classification algorithms. Compared accuracy across Logistic Regression, Random Forest, and SVM.</p>
+        <div class="pc-stack">
+          <span class="st">Python</span><span class="st">scikit-learn</span><span class="st">Pandas</span><span class="st">Matplotlib</span>
+        </div>
+      </a>
+      <a href="https://github.com/akashSarkar3/Gmail-Analysis_project" target="_blank" class="pc">
+        <div class="pc-badge">ML · NLP</div>
+        <div class="pc-title">Gmail Spam Detector</div>
+        <p class="pc-desc">Detects spam emails and classifies mail traffic using Natural Language Processing and ML classifiers. Trained on labeled email datasets.</p>
+        <div class="pc-stack">
+          <span class="st">Python</span><span class="st">NLP</span><span class="st">NLTK</span><span class="st">scikit-learn</span>
+        </div>
+      </a>
+      <a href="https://github.com/akashSarkar3/Project-Ecommerce-Sales-Dashboard" target="_blank" class="pc">
+        <div class="pc-badge">Data &amp; Analytics</div>
+        <div class="pc-title">Ecommerce Sales Dashboard</div>
+        <p class="pc-desc">Interactive Power BI dashboard for tracking and analyzing online sales. Features complex parameters, drill-down filters, and custom KPI visualizations.</p>
+        <div class="pc-stack">
+          <span class="st">Power BI</span><span class="st">DAX</span><span class="st">Data Modeling</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Certs -->
+<section id="certs">
+  <div class="wrap sec fade">
+    <div class="lbl">Credentials</div>
+    <h2 class="sh">Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-card"><div class="cert-issuer">Udemy</div><div class="cert-name">AI for Developers — GitHub Copilot, Cursor AI &amp; ChatGPT</div></div>
+      <div class="cert-card"><div class="cert-issuer">Outskill</div><div class="cert-name">Generative AI Mastermind Workshop</div></div>
+      <div class="cert-card"><div class="cert-issuer">TCS ION</div><div class="cert-name">Programming, Data Structures and Algorithms</div></div>
+      <div class="cert-card"><div class="cert-issuer">Vaadin</div><div class="cert-name">Vaadin 24 Developer Certification</div></div>
+      <div class="cert-card"><div class="cert-issuer">HackerRank</div><div class="cert-name">SQL (Advanced)</div></div>
+      <div class="cert-card"><div class="cert-issuer">Pearson</div><div class="cert-name">MePro GSE Level 10 (English Proficiency)</div></div>
+      <div class="cert-card"><div class="cert-issuer">Be10x</div><div class="cert-name">AI Tools Workshop</div></div>
+      <div class="cert-card"><div class="cert-issuer">University of Michigan</div><div class="cert-name">Python Programming for Everybody</div></div>
+      <div class="cert-card"><div class="cert-issuer">DeepLearning.AI</div><div class="cert-name">AI for Everyone</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="wrap sec fade">
+    <div class="lbl">Get in touch</div>
+    <h2 class="sh">Let's work together</h2>
+    <div class="info-note">
+      <p><strong>💡 Free contact form setup</strong>Replace this form's action with your Formspree ID (formspree.io — free) to receive emails instantly. Or connect Brevo API for branded outreach emails.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p style="font-size:.875rem;color:var(--ink2);margin-bottom:24px;line-height:1.8">Whether it's a job opportunity, freelance project, or a question about my work — I'm easy to reach and respond within 24 hours.</p>
+        <div class="ci-item"><div class="ci-icon">📧</div><div class="ci-text"><a href="mailto:akashsarkar3112000@gmail.com">akashsarkar3112000@gmail.com</a></div></div>
+        <!-- <div class="ci-item"><div class="ci-icon">📱</div><div class="ci-text"><a href="tel:9505440872">9505440872</a></div></div> -->
+        <div class="ci-item"><div class="ci-icon">📍</div><div class="ci-text"> Hyderabad,India · Open to remote</div></div>
+        <div class="ci-item"><div class="ci-icon">in</div><div class="ci-text"><a href="https://linkedin.com/in/akash-sarkar-a4838826b" target="_blank" rel="noopener">linkedin.com/in/akash-sarkar-a4838826b</a></div></div>
+        <div class="ci-item"><div class="ci-icon">gh</div><div class="ci-text"><a href="https://github.com/akashSarkar3" target="_blank" rel="noopener">github.com/akashSarkar3</a></div></div>
+      </div>
+      <form class="cf" onsubmit="doContact(event)">
+        <div class="fr">
+          <div class="fg"><label for="cn">Name</label><input type="text" id="cn" placeholder="Your name" required></div>
+          <div class="fg"><label for="ce">Email</label><input type="email" id="ce" placeholder="your@email.com" required></div>
+        </div>
+        <div class="fg">
+          <label for="cs">Subject</label>
+          <select id="cs">
+            <option value="">What's this about?</option>
+            <option>Job opportunity</option>
+            <option>Freelance project</option>
+            <option>Technical collaboration</option>
+            <!-- <option>Blog / writing</option> -->
+            <option>Just saying hi</option>
+          </select>
+        </div>
+        <div class="fg"><label for="cm">Message</label><textarea id="cm" placeholder="Tell me about your project, role, or question..." required></textarea></div>
+        <div id="fmsg"></div>
+        <button type="submit" class="btn-sub" id="fb">Send message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Built by <strong>Akash Sarkar</strong> · Hosted on <a href="https://pages.github.com" target="_blank">GitHub Pages</a> </p>
+  <p style="margin-top:6px">© 2026 Akash Sarkar · Beeramguda, Hyderabad 🇮🇳</p>
+</footer>
+
+<script>
+/* Progress bar */
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  const p=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100;
+  document.getElementById('prog').style.width=p+'%';
+  /* Active nav */
+  const ids=['hero','exp','skills','projects','certs','contact'];
+  let cur='';
+  ids.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-80)cur=id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>{a.classList.toggle('act',a.getAttribute('href')==='#'+cur);});
+});
+
+/* Mobile menu */
+let mo=false;
+function tmenu(){mo=!mo;document.getElementById('mn').classList.toggle('open',mo);}
+function cmenu(){mo=false;document.getElementById('mn').classList.remove('open');}
+
+/* Fade on scroll */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});},{threshold:.08});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+
+/* Newsletter */
+async function doSub(e){
+  e.preventDefault();
+  const email=document.getElementById('nle').value;
+  const btn=document.getElementById('nlb');
+  const msg=document.getElementById('nlmsg');
+  btn.textContent='Subscribing…';btn.disabled=true;
+  await new Promise(r=>setTimeout(r,900));
+  /* TO CONNECT: replace with fetch to your Substack or Brevo API */
+  msg.className='nlok';
+  msg.textContent='You\'re subscribed! Check your inbox to confirm.';
+  document.getElementById('nle').value='';
+  setTimeout(()=>{btn.textContent='Subscribe →';btn.disabled=false;},4000);
+}
+
+/* Contact */
+async function doContact(e){
+  e.preventDefault();
+  const btn=document.getElementById('fb');
+  const msg=document.getElementById('fmsg');
+  btn.disabled=true;btn.textContent='Sending…';
+  await new Promise(r=>setTimeout(r,1100));
+  /* TO CONNECT: use Formspree (free) — change form action to https://formspree.io/f/YOUR_ID */
+  msg.className='ok';
+  msg.textContent='Message sent! I\'ll get back to you within 24 hours.';
+  e.target.reset();
+  btn.textContent='Send message →';btn.disabled=false;
+  setTimeout(()=>{msg.className='';msg.textContent='';},6000);
+}
+</script>
+</body>
+</html>
