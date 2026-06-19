@@ -302,7 +302,7 @@ footer a:hover{color:var(--blue)}
 </section>
 
 <!-- Skills -->
-<section id="skills">
+<section id="skills" style="padding-bottom: 30px;">
   <div class="wrap sec fade">
     <div class="lbl">Technical skills</div>
     <h2 class="sh">What I work with</h2>
@@ -375,7 +375,7 @@ footer a:hover{color:var(--blue)}
 </section>
 
 <!-- Projects -->
-<section id="projects">
+<section id="projects" style="padding-bottom: 30px;">
   <div class="wrap sec fade">
     <div class="lbl">Personal projects</div>
     <h2 class="sh">Things I've built</h2>
@@ -411,7 +411,7 @@ footer a:hover{color:var(--blue)}
 
 
 <!-- Certs -->
-<section id="certs">
+<section id="certs" style="padding-top: 30px;">
   <div class="wrap sec fade">
     <div class="lbl">Credentials</div>
     <h2 class="sh">Certifications</h2>
@@ -434,9 +434,7 @@ footer a:hover{color:var(--blue)}
   <div class="wrap sec fade">
     <div class="lbl">Get in touch</div>
     <h2 class="sh">Let's work together</h2>
-    <div class="info-note">
-      <p><strong>💡 Free contact form setup</strong>Replace this form's action with your Formspree ID (formspree.io — free) to receive emails instantly. Or connect Brevo API for branded outreach emails.</p>
-    </div>
+    
     <div class="contact-grid">
       <div>
         <p style="font-size:.875rem;color:var(--ink2);margin-bottom:24px;line-height:1.8">Whether it's a job opportunity, freelance project, or a question about my work — I'm easy to reach and respond within 24 hours.</p>
@@ -446,14 +444,19 @@ footer a:hover{color:var(--blue)}
         <div class="ci-item"><div class="ci-icon">in</div><div class="ci-text"><a href="https://linkedin.com/in/akash-sarkar-a4838826b" target="_blank" rel="noopener">linkedin.com/in/akash-sarkar-a4838826b</a></div></div>
         <div class="ci-item"><div class="ci-icon">gh</div><div class="ci-text"><a href="https://github.com/akashSarkar3" target="_blank" rel="noopener">github.com/akashSarkar3</a></div></div>
       </div>
-      <form class="cf" onsubmit="doContact(event)">
+      <!-- <form class="cf" onsubmit="doContact(event)"> -->
+        <form
+  class="cf"
+  action="https://formspree.io/f/xojzglea"
+  method="POST"
+>
         <div class="fr">
-          <div class="fg"><label for="cn">Name</label><input type="text" id="cn" placeholder="Your name" required></div>
-          <div class="fg"><label for="ce">Email</label><input type="email" id="ce" placeholder="your@email.com" required></div>
+          <div class="fg"><label for="cn">Name</label><input type="text"  name="name" id="cn" placeholder="Your name" required></div>
+          <div class="fg"><label for="ce">Email</label><input type="email"  name="email" id="ce" placeholder="your@email.com" required></div>
         </div>
         <div class="fg">
           <label for="cs">Subject</label>
-          <select id="cs">
+          <select id="cs"  name="subject">
             <option value="">What's this about?</option>
             <option>Job opportunity</option>
             <option>Freelance project</option>
@@ -462,7 +465,7 @@ footer a:hover{color:var(--blue)}
             <option>Just saying hi</option>
           </select>
         </div>
-        <div class="fg"><label for="cm">Message</label><textarea id="cm" placeholder="Tell me about your project, role, or question..." required></textarea></div>
+        <div class="fg"><label for="cm">Message</label><textarea id="cm"  name="message" placeholder="Tell me about your project, role, or question..." required></textarea></div>
         <div id="fmsg"></div>
         <button type="submit" class="btn-sub" id="fb">Send message →</button>
       </form>
